@@ -4,6 +4,8 @@ Test emoji fonts with EmojiCompat on Android. Noto Emoji 18.0 is built in, or lo
 
 **[Download the latest version](https://github.com/CountryLandONN/ecompat/releases/latest)**
 
+[![Watch the Ecompat demo](https://img.youtube.com/vi/5PabW2HjSWo/maxresdefault.jpg)](https://youtu.be/5PabW2HjSWo)
+
 ## Features
 
 - Noto Emoji 18.0 in both 2D and 3D
