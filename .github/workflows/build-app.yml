@@ -1,0 +1,34 @@
+name: Build Ecompat
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source
+        run: unzip -q emoji_tester_source.zip -d src
+      - name: Get Noto Color Emoji 18.0
+        run: |
+          F=src/emoji_tester/app/src/main/assets/NotoColorEmoji-emojicompat.ttf
+          curl -fsSL --retry 3 -o "$F" https://raw.githubusercontent.com/googlefonts/noto-emoji/3f09871afd5de7289104b2feb6192f5c196af32a/2D/fonts/NotoColorEmoji-emojicompat.ttf
+          echo "c7e2931d6bd9e0a78e3f7e50d6a9dad2217f4bb4b83b4ef2c0d34aeb88bbecf0  $F" | sha256sum -c
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build
+        working-directory: src/emoji_tester
+        run: gradle --no-daemon --stacktrace assembleRelease
+      - name: Rename
+        run: cp src/emoji_tester/app/build/outputs/apk/release/app-release.apk Ecompat-beta1.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ecompat
+          path: Ecompat-beta1.apk
+          if-no-files-found: error
