@@ -24,6 +24,10 @@ Android 6.0 or newer. No root needed. COLRv1 fonts need Android 13 or newer.
 
 Ecompat tells your keyboard it supports every emoji, but your keyboard decides which ones to show, so the newest ones may not appear. Use Ecompat's built-in emoji keyboard to type all of them.
 
+## License
+
+Ecompat's code is Apache 2.0. The Noto fonts are under the SIL Open Font License 1.1.
+
 ## Credits
 
 - Noto Color Emoji and Noto 3D by Google, SIL Open Font License 1.1: https://github.com/googlefonts/noto-emoji (the 3D font is converted for EmojiCompat)
