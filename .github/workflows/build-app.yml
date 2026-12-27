@@ -8,6 +8,24 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Get signing key
+        env:
+          KEY_BASE64: ${{ secrets.KEY_BASE64 }}
+          ECOMPAT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEY_BASE64" ] || [ -z "$ECOMPAT_KEY_PASSWORD" ]; then
+            echo "::error::Add the KEY_BASE64 and KEY_PASSWORD secrets first"; exit 1
+          fi
+          KEY="$RUNNER_TEMP/ecompat-key.pfx"
+          printf '%s' "$KEY_BASE64" | tr -d '\r\n ' | base64 -d > "$KEY"
+          ALIAS=$(keytool -list -v -storetype PKCS12 -keystore "$KEY" -storepass:env ECOMPAT_KEY_PASSWORD | sed -n 's/^Alias name: //p' | head -1)
+          if [ -z "$ALIAS" ]; then echo "::error::Wrong password or damaged key"; exit 1; fi
+          echo "ECOMPAT_KEY_FILE=$KEY" >> "$GITHUB_ENV"
+          echo "ECOMPAT_KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
       - name: Unpack source
         run: unzip -q emoji_tester_source.zip -d src
       - name: Get Noto Color Emoji 18.0
@@ -15,20 +33,24 @@ jobs:
           F=src/emoji_tester/app/src/main/assets/NotoColorEmoji-emojicompat.ttf
           curl -fsSL --retry 3 -o "$F" https://raw.githubusercontent.com/googlefonts/noto-emoji/3f09871afd5de7289104b2feb6192f5c196af32a/2D/fonts/NotoColorEmoji-emojicompat.ttf
           echo "c7e2931d6bd9e0a78e3f7e50d6a9dad2217f4bb4b83b4ef2c0d34aeb88bbecf0  $F" | sha256sum -c
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
       - name: Build
         working-directory: src/emoji_tester
+        env:
+          ECOMPAT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle --no-daemon --stacktrace assembleRelease
-      - name: Rename
-        run: cp src/emoji_tester/app/build/outputs/apk/release/app-release.apk Ecompat-beta1.apk
+      - name: Check signature and name the APK
+        run: |
+          APK=src/emoji_tester/app/build/outputs/apk/release/app-release.apk
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/apksigner" verify --print-certs "$APK"
+          VERSION=$("$TOOLS/aapt2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          cp "$APK" "Ecompat-$VERSION.apk"
+          sha256sum Ecompat-*.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Ecompat
-          path: Ecompat-beta1.apk
+          path: Ecompat-*.apk
           if-no-files-found: error
