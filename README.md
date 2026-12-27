@@ -1,3 +1,33 @@
-# ecompat
-Test emoji fonts with EmojiCompat on Android. Noto Color Emoji 18.0 by default, or load your own.
-Ecompat tells your keyboard it supports Emoji 18.0, but your keyboard decides which emoji to show, so the newest ones may not appear. Use Ecompat's built-in emoji keyboard to type all of them.
+# Ecompat
+
+Test emoji fonts with EmojiCompat on Android. Noto Emoji 18.0 is built in, or load your own.
+
+**[Download the latest version](https://github.com/CountryLandONN/ecompat/releases/latest)**
+
+## Features
+
+- Noto Emoji 18.0 in both 2D and 3D
+- Load your own .ttf or .otf emoji fonts. Normal ones are converted for EmojiCompat automatically.
+- See EmojiCompat next to your device's own emoji
+- Built-in emoji keyboard with every emoji up to 18.0
+- Browse every standard emoji and see which ones a font is missing
+- Highlight which emoji EmojiCompat is drawing
+- No permissions, not even internet
+
+## Requirements
+
+Android 6.0 or newer. No root needed. COLRv1 fonts need Android 13 or newer.
+
+## Why don't I see new emoji in my keyboard?
+
+Ecompat tells your keyboard it supports every emoji, but your keyboard decides which ones to show, so the newest ones may not appear. Use Ecompat's built-in emoji keyboard to type all of them.
+
+## Credits
+
+- Noto Color Emoji and Noto 3D by Google, SIL Open Font License 1.1: https://github.com/googlefonts/noto-emoji (the 3D font is converted for EmojiCompat)
+- EmojiCompat data and conversion method: https://github.com/googlefonts/emojicompat (Apache 2.0)
+- Emoji list: https://github.com/googlefonts/emoji-metadata (Apache 2.0)
+- Inspired by Blobmoji Preview, and uses the keyboard trick from FilemojiCompat, both by C1710 (Apache 2.0): https://github.com/C1710/BlobmojiPreview
+- Made with help from Claude AI
+
+Not made by or connected to Google.
