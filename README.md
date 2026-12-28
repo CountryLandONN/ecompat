@@ -41,3 +41,5 @@ Not made by or connected to Google.
 SHA256 (Ecompat-1.0.1.apk):
 
 ceeef886e2eb4806cb878ca7d5d14cc74af7a68bbe6df76445130c201ee2d65b
+
+![Ecompat](Screenshot_20261227-062633.png)
