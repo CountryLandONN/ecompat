@@ -6,7 +6,7 @@ Test emoji fonts with EmojiCompat on Android. Noto Emoji 18.0 is built in, or lo
 
 [![Watch the Ecompat demo](https://img.youtube.com/vi/5PabW2HjSWo/hqdefault.jpg)](https://youtu.be/5PabW2HjSWo)
 
-Found a bug? Tell me on [XDA](https://xdaforums.com/t/app-6-0-ecompat-1-0-1-test-emoji-fonts-with-emojicompat.4815224/).
+Questions or feedback? Here's the [XDA thread](https://xdaforums.com/t/app-6-0-ecompat-1-0-1-test-emoji-fonts-with-emojicompat.4815224/).
 
 ## Features
 
