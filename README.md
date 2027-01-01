@@ -40,8 +40,8 @@ Ecompat's code is Apache 2.0. The Noto fonts are under the SIL Open Font License
 
 Not made by or connected to Google.
 
-SHA256 (Ecompat-1.0.1.apk):
+SHA256 (Ecompat-1.0.2.apk):
 
-ceeef886e2eb4806cb878ca7d5d14cc74af7a68bbe6df76445130c201ee2d65b
+550e1751b508d645672f2c37a8aa4a79e73274c9a6182947b2169bf923ab0e16
 
 ![Ecompat](Screenshot_20261227-062633.png)
